@@ -8,4 +8,9 @@ beautifulsoup4==4.14.3
 fastapi==0.136.1
 uvicorn==0.46.0
 starlette==1.0.0
-pytz
+pytz==2025.2
+python-dateutil==2.9.0
+requests==2.32.3
+pydantic==2.11.4
+google-auth==2.40.1
+python-multipart==0.0.20
