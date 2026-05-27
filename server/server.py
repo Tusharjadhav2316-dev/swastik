@@ -39,6 +39,10 @@ from starlette.responses import JSONResponse
 
 if __name__ == "__main__":
     # Custom route to handle HTTP POST requests from Next.js proxy
+    @mcp.custom_route("/", methods=["GET", "HEAD"])
+    async def index(request: Request):
+        return JSONResponse({"status": "healthy", "service": "SWASTIK Tools"})
+
     @mcp.custom_route("/tools/{tool_name}", methods=["POST"])
     async def call_tool(request: Request):
         tool_name = request.path_params.get("tool_name")
@@ -51,5 +55,6 @@ if __name__ == "__main__":
         except Exception as e:
             return JSONResponse({"error": str(e)}, status_code=500)
 
-    # Start the server on port 8000
-    mcp.run(transport="sse", host="0.0.0.0", port=8000)
+    # Start the server dynamically on PORT from environment variable, falling back to 8000
+    port = int(os.environ.get("PORT", 8000))
+    mcp.run(transport="sse", host="0.0.0.0", port=port)
