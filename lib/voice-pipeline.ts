@@ -169,6 +169,10 @@ export function useVoicePipeline() {
   const fetchTTS = async (text: string) => {
     const cleanText = sanitizeAndFormatText(text);
     if (!cleanText) return;
+    if (typeof navigator !== "undefined" && !navigator.onLine) {
+      speakOffline(text);
+      return;
+    }
     try {
       const res = await fetch("/api/tts", {
         method: "POST",
@@ -610,4 +614,12 @@ export function useVoicePipeline() {
     stopRecording,
     isRecording: !!globalMediaRecorder && globalMediaRecorder.state === "recording" 
   };
+}
+
+export function switchToOfflineTTS() {
+  console.log("SWASTIK: Switched to offline TTS.");
+}
+
+export function switchToOnlineTTS() {
+  console.log("SWASTIK: Switched to online TTS.");
 }
