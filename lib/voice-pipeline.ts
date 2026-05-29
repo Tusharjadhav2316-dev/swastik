@@ -24,6 +24,38 @@ let activeSpeechRecognition: any = null;
 let currentRecognitionTranscript = "";
 let globalStopWakeWord: (() => void) | null = null;
 
+let globalPendingVisual: { visual?: string; visualType?: any; data: any } | null = null;
+let globalPendingMode: "student" | "work" | "chill" | null = null;
+
+async function executePendingActions() {
+  if (globalPendingVisual) {
+    const pending = globalPendingVisual;
+    globalPendingVisual = null;
+    if (pending.visual) {
+      routeVisual(pending.visual, pending.data);
+    } else if (pending.visualType) {
+      useVisualStore.getState().setVisual(pending.visualType, pending.data);
+    }
+  }
+
+  if (globalPendingMode) {
+    const mode = globalPendingMode;
+    globalPendingMode = null;
+    
+    useModeStore.getState().setCurrentMode(mode);
+    try {
+      await fetch("/api/profile", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode }),
+      });
+      window.dispatchEvent(new CustomEvent("profile-update"));
+    } catch (err) {
+      console.error("Failed to sync mode change:", err);
+    }
+  }
+}
+
 async function generateQueryHash(text: string): Promise<string> {
   const normalized = text.trim().toLowerCase();
   const msgBuffer = new TextEncoder().encode(normalized);
@@ -49,11 +81,13 @@ function speakOffline(text: string) {
   
   utterance.onend = () => {
     useVoiceStore.getState().setVoiceState("idle");
+    executePendingActions();
   };
   
   utterance.onerror = (e) => {
     console.error("SpeechSynthesis error:", e);
     useVoiceStore.getState().setVoiceState("idle");
+    executePendingActions();
   };
   
   window.speechSynthesis.speak(utterance);
@@ -79,6 +113,7 @@ export function useVoicePipeline() {
     if (globalAudioQueue.length === 0 || globalIsPlaying) {
       if (globalAudioQueue.length === 0 && !globalIsPlaying) {
         setVoiceState("idle");
+        executePendingActions();
       }
       return;
     }
@@ -123,6 +158,16 @@ export function useVoicePipeline() {
 
   const submitToLLM = async (text: string) => {
     setVoiceState("processing");
+
+    // Detect mode switches from input transcript
+    const normalized = text.toLowerCase();
+    if (normalized.includes("chill mode") || normalized.includes("switch to chill") || normalized.includes("change to chill")) {
+      globalPendingMode = "chill";
+    } else if (normalized.includes("work mode") || normalized.includes("switch to work") || normalized.includes("change to work")) {
+      globalPendingMode = "work";
+    } else if (normalized.includes("student mode") || normalized.includes("study mode") || normalized.includes("switch to student") || normalized.includes("change to student")) {
+      globalPendingMode = "student";
+    }
     
     const isOfflineOrPrivacy = !navigator.onLine || usePrivacyStore.getState().privacyMode;
     if (isOfflineOrPrivacy) {
@@ -141,7 +186,10 @@ export function useVoicePipeline() {
         console.error("[Offline LLM] Submission failed:", err);
         setVoiceState("error");
         setError("Local execution failed, boss.");
-        setTimeout(() => setVoiceState("idle"), 2000);
+        setTimeout(() => {
+          setVoiceState("idle");
+          executePendingActions();
+        }, 2000);
       }
       return;
     }
@@ -189,9 +237,9 @@ export function useVoicePipeline() {
                 currentSentence = "";
               }
             } else if (data.type === "visual") {
-              useVisualStore.getState().setVisual(data.visualType, data.data);
+              globalPendingVisual = { visualType: data.visualType, data: data.data };
             } else if (data.type === "visual_trigger") {
-              routeVisual(data.visual, data.data);
+              globalPendingVisual = { visual: data.visual, data: data.data };
             }
           }
         }
@@ -209,11 +257,31 @@ export function useVoicePipeline() {
       } catch (saveErr) {
         console.warn("Failed to cache response in IndexedDB:", saveErr);
       }
+
+      // Check if response indicates mode change
+      const responseLower = fullResponse.toLowerCase();
+      if (responseLower.includes("switched to chill") || responseLower.includes("switching to chill") || responseLower.includes("chill mode active")) {
+        globalPendingMode = "chill";
+      } else if (responseLower.includes("switched to work") || responseLower.includes("switching to work") || responseLower.includes("work mode active")) {
+        globalPendingMode = "work";
+      } else if (responseLower.includes("switched to student") || responseLower.includes("switching to student") || responseLower.includes("student mode active")) {
+        globalPendingMode = "student";
+      }
+
+      // Trigger pending actions if nothing played or speaking isn't active/scheduled
+      setTimeout(() => {
+        if (!globalIsPlaying && useVoiceStore.getState().voiceState !== "speaking") {
+          executePendingActions();
+        }
+      }, 500);
     } catch (e) {
       console.error("[Analytics] LLM submission failed:", e);
       setVoiceState("error");
       setError("My brain timed out boss. Internet issue maybe.");
-      setTimeout(() => setVoiceState("idle"), 2000);
+      setTimeout(() => {
+        setVoiceState("idle");
+        executePendingActions();
+      }, 2000);
     }
   };
 
