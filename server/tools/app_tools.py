@@ -74,6 +74,12 @@ APP_MAP = {
     "groww":        {"webUrl": "https://groww.in",                   "deepLink": "groww://",             "category": "finance"},
     "zerodha":      {"webUrl": "https://kite.zerodha.com",           "deepLink": "zerodha://",           "category": "finance"},
     "upstox":       {"webUrl": "https://upstox.com",                 "deepLink": "upstox://",            "category": "finance"},
+    "settings":     {"webUrl": "/settings",                          "deepLink": "",                     "category": "productivity"},
+    "world":        {"webUrl": "/world",                             "deepLink": "",                     "category": "navigation"},
+    "markets":      {"webUrl": "/markets",                           "deepLink": "",                     "category": "finance"},
+    "tasks":        {"webUrl": "/tasks",                             "deepLink": "",                     "category": "productivity"},
+    "code":         {"webUrl": "/code",                              "deepLink": "",                     "category": "development"},
+    "chat":         {"webUrl": "/chat",                              "deepLink": "",                     "category": "communication"},
 }
 
 

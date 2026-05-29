@@ -79,6 +79,12 @@ const APPLICATIONS: AppConfig[] = [
   { name: "Groww", webUrl: "https://groww.in", deepLink: "groww://", icon: "TrendingUp", color: "#00D09C", category: "finance" },
   { name: "Zerodha", webUrl: "https://kite.zerodha.com", deepLink: "zerodha://", icon: "TrendingUp", color: "#387ed1", category: "finance" },
   { name: "Upstox", webUrl: "https://upstox.com", deepLink: "upstox://", icon: "TrendingUp", color: "#422867", category: "finance" },
+  { name: "Settings", webUrl: "/settings", deepLink: "", icon: "Settings", color: "#6B7280", category: "productivity" },
+  { name: "World Intel", webUrl: "/world", deepLink: "", icon: "Globe", color: "#22d3ee", category: "navigation" },
+  { name: "Markets", webUrl: "/markets", deepLink: "", icon: "TrendingUp", color: "#34d399", category: "finance" },
+  { name: "Tasks", webUrl: "/tasks", deepLink: "", icon: "FileText", color: "#fb7185", category: "productivity" },
+  { name: "Coding Lab", webUrl: "/code", deepLink: "", icon: "Code", color: "#60a5fa", category: "development" },
+  { name: "Chat Assistant", webUrl: "/chat", deepLink: "", icon: "MessageSquare", color: "#a78bfa", category: "communication" },
 ];
 
 const CATEGORIES = [

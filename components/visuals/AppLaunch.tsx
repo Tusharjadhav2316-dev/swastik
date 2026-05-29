@@ -79,6 +79,12 @@ const APP_METADATA: Record<string, { icon: string; color: string; displayName: s
   groww: { icon: "TrendingUp", color: "#00D09C", displayName: "Groww" },
   zerodha: { icon: "TrendingUp", color: "#387ed1", displayName: "Zerodha Kite" },
   upstox: { icon: "TrendingUp", color: "#422867", displayName: "Upstox" },
+  settings: { icon: "Settings", color: "#6B7280", displayName: "Settings" },
+  world: { icon: "Globe", color: "#22d3ee", displayName: "World Intel" },
+  markets: { icon: "TrendingUp", color: "#34d399", displayName: "Markets" },
+  tasks: { icon: "FileText", color: "#fb7185", displayName: "Tasks" },
+  code: { icon: "Code", color: "#60a5fa", displayName: "Coding Lab" },
+  chat: { icon: "MessageSquare", color: "#a78bfa", displayName: "Chat Assistant" },
 };
 
 export default function AppLaunch({ data, onClose }: AppLaunchProps) {

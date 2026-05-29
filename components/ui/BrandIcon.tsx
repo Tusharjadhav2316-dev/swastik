@@ -2,7 +2,8 @@ import React from "react";
 import {
   MessageSquare, Send, Video, Mail, Music, Tv, BookOpen, HardDrive, FileText,
   Grid3x3, Calendar, Globe, MapPin, Image, Code2, Code, ArrowUp, ShoppingBag,
-  Coffee, Compass, CreditCard, TrendingUp, ExternalLink, HelpCircle, Camera, Briefcase, Hash, PlaySquare, Columns
+  Coffee, Compass, CreditCard, TrendingUp, ExternalLink, HelpCircle, Camera, Briefcase, Hash, PlaySquare, Columns,
+  Settings
 } from "lucide-react";
 
 interface BrandIconProps extends React.SVGProps<SVGSVGElement> {
@@ -137,6 +138,8 @@ export default function BrandIcon({ name, className = "w-6 h-6", size = 24, ...p
       return <PlaySquare className={className} size={size} {...props} />;
     case "columns":
       return <Columns className={className} size={size} {...props} />;
+    case "settings":
+      return <Settings className={className} size={size} {...props} />;
     default:
       return <ExternalLink className={className} size={size} {...props} />;
   }
