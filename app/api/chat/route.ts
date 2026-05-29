@@ -254,6 +254,16 @@ function summarizeTool(toolName: string, data: any): string {
   try {
     switch (toolName) {
       case "get_market_data": {
+        // Handle single asset object directly
+        const price = data?.price ?? data?.markets?.[0]?.price;
+        const change = data?.change ?? data?.changePercent ?? data?.markets?.[0]?.changePercent;
+        const symbol = data?.symbol ?? data?.markets?.[0]?.symbol ?? "Asset";
+        if (price !== undefined && !data?.markets) {
+          const pct = parseFloat(change || 0);
+          const dir = pct >= 0 ? "up" : "down";
+          return `${symbol} is currently at ${Number(price).toLocaleString()} dollars, ${dir} ${Math.abs(pct).toFixed(2)} percent today. I've displayed the chart in the panel.`;
+        }
+
         const markets = data?.markets || [];
         if (!markets.length) return "Market data is unavailable right now.";
         const top = markets.slice(0, 3).map((m: any) => {
@@ -322,6 +332,19 @@ function summarizeTool(toolName: string, data: any): string {
       default:
         // Generic: return plain text if present, else a short summary
         if (typeof data === "string") return data;
+        
+        // Handle direct object representing a single asset
+        if (data && typeof data === "object") {
+          const price = data.price ?? data.price_usd ?? data.rate;
+          const change = data.change ?? data.changePercent ?? data.change_percent;
+          const symbol = data.symbol ?? data.name ?? "Asset";
+          if (price !== undefined) {
+            const pct = parseFloat(change || 0);
+            const dir = pct >= 0 ? "up" : "down";
+            return `${symbol} is currently at ${Number(price).toLocaleString()} dollars, ${dir} ${Math.abs(pct).toFixed(2)} percent today.`;
+          }
+        }
+
         if (data?.result) return String(data.result);
         if (data?.message) return String(data.message);
         return `Done. Data loaded in the visual panel.`;

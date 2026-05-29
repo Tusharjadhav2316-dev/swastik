@@ -49,9 +49,27 @@ export default function VisualPanel() {
           </motion.div>
         ) : activeVisual.type === "MARKET_CHART" ? (
           <motion.div key="MARKET_CHART" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="absolute inset-0 w-full h-full p-4">
-            <MarketChart 
-              markets={activeVisual.data?.markets || []} 
-            />
+            {(() => {
+              let marketsData = activeVisual.data?.markets;
+              if (!marketsData && activeVisual.data && typeof activeVisual.data === "object") {
+                const price = activeVisual.data.price ?? activeVisual.data.price_usd ?? activeVisual.data.rate;
+                const changePercent = activeVisual.data.change ?? activeVisual.data.changePercent ?? activeVisual.data.change_percent ?? "0.00";
+                const symbol = activeVisual.data.symbol ?? activeVisual.data.name ?? "BTC";
+                if (price !== undefined) {
+                  marketsData = [{
+                    symbol,
+                    price,
+                    change: String(changePercent),
+                    changePercent: String(changePercent)
+                  }];
+                }
+              }
+              return (
+                <MarketChart 
+                  markets={marketsData || []} 
+                />
+              );
+            })()}
           </motion.div>
         ) : activeVisual.type === "WEATHER_CARD" ? (
           <motion.div key="WEATHER_CARD" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.05 }} className="absolute inset-0 w-full h-full">

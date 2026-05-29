@@ -29,11 +29,36 @@ interface VisualState {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   setVisual: (type: VisualType, data?: any) => void;
   clearVisual: () => void;
+
+  // Helpers for code panel compatibility
+  codePanelOpen: boolean;
+  codeContent: any;
+  setCodePanelOpen: (open: boolean) => void;
+  setCodeContent: (content: any) => void;
 }
 
 export const useVisualStore = create<VisualState>((set) => ({
   activeVisual: { type: VisualType.NONE, data: null },
   setVisual: (type, data = null) => set({ activeVisual: { type, data } }),
   clearVisual: () => set({ activeVisual: { type: VisualType.NONE, data: null } }),
+
+  codePanelOpen: false,
+  codeContent: null,
+  setCodePanelOpen: (open) => set((state) => {
+    if (open) {
+      return { 
+        codePanelOpen: true,
+        activeVisual: { type: VisualType.CODE_PANEL, data: state.activeVisual.data || state.codeContent } 
+      };
+    } else {
+      return { codePanelOpen: false };
+    }
+  }),
+  setCodeContent: (content) => set((state) => ({ 
+    codeContent: content,
+    activeVisual: state.codePanelOpen || state.activeVisual.type === VisualType.CODE_PANEL 
+      ? { type: VisualType.CODE_PANEL, data: content } 
+      : state.activeVisual 
+  })),
 }));
 

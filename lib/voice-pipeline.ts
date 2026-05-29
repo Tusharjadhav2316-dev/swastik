@@ -56,6 +56,34 @@ async function executePendingActions() {
   }
 }
 
+function sanitizeAndFormatText(text: string): string {
+  let cleanText = text.trim();
+
+  // If text looks like a JSON object
+  if (cleanText.startsWith("{") && cleanText.endsWith("}")) {
+    try {
+      const parsed = JSON.parse(cleanText);
+      const price = parsed.price ?? parsed.price_usd ?? parsed.rate ?? parsed.markets?.[0]?.price;
+      const change = parsed.change ?? parsed.changePercent ?? parsed.change_percent ?? parsed.markets?.[0]?.changePercent;
+      const symbol = parsed.symbol ?? parsed.name ?? parsed.markets?.[0]?.symbol ?? "Asset";
+      if (price !== undefined) {
+        const pct = parseFloat(change || 0);
+        const dir = pct >= 0 ? "up" : "down";
+        cleanText = `${symbol} is currently at ${Number(price).toLocaleString()} dollars, ${dir} ${Math.abs(pct).toFixed(2)} percent today.`;
+      }
+    } catch (e) {
+      // If parsing fails, replace JSON syntax characters
+      cleanText = cleanText.replace(/[{}"\[\]:]/g, " ");
+    }
+  }
+
+  // Strip all \n, \t, backticks, asterisks, hashtags and multiple spaces
+  return cleanText
+    .replace(/[\n\t`*#]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 async function generateQueryHash(text: string): Promise<string> {
   const normalized = text.trim().toLowerCase();
   const msgBuffer = new TextEncoder().encode(normalized);
@@ -70,7 +98,10 @@ function speakOffline(text: string) {
 
   window.speechSynthesis.cancel();
   
-  const utterance = new SpeechSynthesisUtterance(text);
+  const cleanText = sanitizeAndFormatText(text);
+  if (!cleanText) return;
+
+  const utterance = new SpeechSynthesisUtterance(cleanText);
   const voices = window.speechSynthesis.getVoices();
   const voice = voices.find(v => v.lang.startsWith("en-IN")) || voices.find(v => v.lang.startsWith("en")) || null;
   if (voice) {
@@ -136,11 +167,13 @@ export function useVoicePipeline() {
   }, [setVoiceState]);
 
   const fetchTTS = async (text: string) => {
+    const cleanText = sanitizeAndFormatText(text);
+    if (!cleanText) return;
     try {
       const res = await fetch("/api/tts", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
+        body: JSON.stringify({ text: cleanText }),
       });
       if (!res.ok) throw new Error("TTS response not ok");
       const data = await res.json();
