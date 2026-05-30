@@ -19,8 +19,8 @@ export default function MarketsPage() {
   return (
     <div className="w-full h-full flex flex-col overflow-hidden bg-[#050508] rounded-2xl border border-white/5">
       {/* Header */}
-      <div className="shrink-0 flex items-center justify-between px-6 py-3 bg-black/60 border-b border-white/5 backdrop-blur-xl">
-        <div className="flex items-center gap-3">
+      <div className="shrink-0 flex flex-col sm:flex-row sm:items-center justify-between px-4 sm:px-6 py-3 bg-black/60 border-b border-white/5 backdrop-blur-xl gap-2">
+        <div className="flex items-center justify-between sm:justify-start gap-3 w-full sm:w-auto">
           <BarChart3 className="w-5 h-5 text-cyan-400" />
           <h1 className="text-white font-bold tracking-[0.15em] text-sm uppercase">Market Intelligence</h1>
           <div className="flex items-center gap-1.5 ml-3">
@@ -28,16 +28,18 @@ export default function MarketsPage() {
             <span className="text-green-400/80 text-[10px] font-mono uppercase tracking-widest">Live</span>
           </div>
         </div>
-        <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-cyan-400/40" />
-          <span className="text-[10px] font-mono text-white/40 tracking-wider">
-            Updates every 30s
-          </span>
+        <div className="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto mt-1 sm:mt-0 border-t border-white/5 sm:border-0 pt-2 sm:pt-0">
+          <div className="flex items-center gap-2">
+            <Activity className="w-4 h-4 text-cyan-400/40" />
+            <span className="text-[10px] font-mono text-white/40 tracking-wider">
+              Updates every 30s
+            </span>
+          </div>
         </div>
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
+      <div className="flex-1 overflow-y-auto p-4 md:p-6 custom-scrollbar">
         {isLoading ? (
           <div className="flex items-center justify-center h-full">
             <div className="flex flex-col items-center gap-3">

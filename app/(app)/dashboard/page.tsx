@@ -105,7 +105,7 @@ export default function Dashboard() {
           animate={{ opacity: 1, x: 0 }}
           className="flex flex-col gap-2"
         >
-          <h1 className="text-4xl font-display font-light text-white tracking-tight">
+          <h1 className="text-2xl md:text-4xl font-display font-light text-white tracking-tight">
             {greeting}, <span className={theme.accent}>{profile.displayName || "Boss"}</span>.
           </h1>
           <p className="text-text-secondary font-mono text-xs tracking-widest flex items-center gap-2">
@@ -162,7 +162,7 @@ export default function Dashboard() {
               </div>
 
               {/* Study Tasks in Left Column (prioritized) */}
-              <GlassCard className="p-8 border-white/5">
+              <GlassCard className="p-4 md:p-8 border-white/5">
                 <h3 className="text-white font-display text-lg mb-6 flex items-center gap-2">
                   <BrainCircuit className="text-accent-cyan w-5 h-5" />
                   Daily Study Tasks
@@ -184,7 +184,7 @@ export default function Dashboard() {
               </GlassCard>
 
               {/* Active Objectives */}
-              <GlassCard className="p-8 border-white/5">
+              <GlassCard className="p-4 md:p-8 border-white/5">
                 <div className="flex items-center justify-between mb-8">
                   <h3 className="text-white font-display text-lg flex items-center gap-2">
                     <Target className="text-accent-cyan w-5 h-5" />
@@ -250,7 +250,7 @@ export default function Dashboard() {
               </div>
 
               {/* Work Objectives */}
-              <GlassCard className="p-8 border-white/5">
+              <GlassCard className="p-4 md:p-8 border-white/5">
                 <h3 className="text-white font-display text-lg mb-6 flex items-center gap-2">
                   <Target className="text-purple-400 w-5 h-5" />
                   Work Projects & Goals
@@ -277,7 +277,7 @@ export default function Dashboard() {
 
             {/* Work Right Column */}
             <div className="flex flex-col gap-6">
-              <GlassCard className="p-8 border-white/5">
+              <GlassCard className="p-4 md:p-8 border-white/5">
                 <h3 className="text-white font-display text-lg mb-6 flex items-center gap-2">
                   <BrainCircuit className="text-purple-400 w-5 h-5" />
                   Work Schedule
@@ -315,7 +315,7 @@ export default function Dashboard() {
           <>
             {/* Chill Left Column: Relaxed layout, no tasks/objectives */}
             <div className="lg:col-span-2 flex flex-col gap-6">
-              <GlassCard className="p-8 border-white/5 bg-amber-500/[0.02] relative overflow-hidden">
+              <GlassCard className="p-4 md:p-8 border-white/5 bg-amber-500/[0.02] relative overflow-hidden">
                 <div className="absolute right-6 top-6 opacity-10">
                   <Sparkles className="w-24 h-24 text-accent-amber" />
                 </div>
@@ -399,7 +399,7 @@ function ActionCard({ title, desc, icon, color, href }: any) {
   const bgClass = color === "cyan" ? "bg-accent-cyan/10" : color === "purple" ? "bg-purple-500/10" : "bg-amber-500/10";
 
   return (
-    <GlassCard className="p-8 hover:bg-white/5 transition-all cursor-pointer group border-white/5 overflow-hidden">
+    <GlassCard className="p-4 md:p-8 hover:bg-white/5 transition-all cursor-pointer group border-white/5 overflow-hidden">
       <div className={`w-12 h-12 ${bgClass} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
         {React.cloneElement(icon, { className: `${accentColorClass} w-6 h-6` })}
       </div>

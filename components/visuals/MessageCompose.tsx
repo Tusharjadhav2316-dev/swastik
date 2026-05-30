@@ -56,9 +56,9 @@ export default function MessageCompose({ data, onClose }: MessageComposeProps) {
           </span>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg border border-white/5 bg-white/5 text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all"
+            className="w-11 h-11 flex items-center justify-center rounded-lg border border-white/5 bg-white/5 text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
         <div className="flex-1 flex flex-col items-center justify-center text-center gap-2">
@@ -123,9 +123,9 @@ export default function MessageCompose({ data, onClose }: MessageComposeProps) {
         </span>
         <button
           onClick={onClose}
-          className="p-1.5 rounded-lg border border-white/5 bg-white/5 text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all"
+          className="w-11 h-11 flex items-center justify-center rounded-lg border border-white/5 bg-white/5 text-white/50 hover:text-white hover:bg-white/10 hover:border-white/20 transition-all cursor-pointer"
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="w-4 h-4" />
         </button>
       </div>
 
@@ -167,7 +167,7 @@ export default function MessageCompose({ data, onClose }: MessageComposeProps) {
       <div className="mt-6 flex gap-3">
         <button
           onClick={() => setIsEditing(!isEditing)}
-          className={`px-4 py-3.5 rounded-xl border font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all ${
+          className={`px-4 py-2 min-h-[44px] rounded-xl border font-mono text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer ${
             isEditing 
               ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/25"
               : "bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:border-white/20"
@@ -179,7 +179,7 @@ export default function MessageCompose({ data, onClose }: MessageComposeProps) {
 
         <button
           onClick={handleSend}
-          className="flex-1 py-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 hover:border-cyan-500/50 text-cyan-400 hover:text-white transition-all text-xs font-mono tracking-wider uppercase flex items-center justify-center gap-2 group"
+          className="flex-1 py-2 min-h-[44px] rounded-xl bg-cyan-500/10 border border-cyan-500/30 hover:bg-cyan-500/20 hover:border-cyan-500/50 text-cyan-400 hover:text-white transition-all text-xs font-mono tracking-wider uppercase flex items-center justify-center gap-2 group cursor-pointer"
         >
           <Send className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           Send Message

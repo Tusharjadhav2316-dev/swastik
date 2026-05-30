@@ -90,7 +90,7 @@ export default function VoiceBar() {
   };
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 font-sans pointer-events-none select-none">
+    <div className="fixed bottom-6 right-4 left-4 md:left-auto md:right-6 z-50 font-sans pointer-events-none select-none flex flex-col items-end">
       <AnimatePresence mode="wait">
         {!isVoiceUIOpen ? (
           /* Minimized Floating Orb (FAB) */
@@ -135,7 +135,7 @@ export default function VoiceBar() {
             initial={{ opacity: 0, scale: 0.9, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 30 }}
-            className="pointer-events-auto w-96 bg-[#06060c]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-5 shadow-[0_20px_50px_rgba(0,212,255,0.15)] flex flex-col gap-4 relative overflow-hidden"
+            className="pointer-events-auto w-full md:w-96 bg-[#06060c]/90 backdrop-blur-2xl border border-white/10 rounded-2xl p-4 md:p-5 shadow-[0_20px_50px_rgba(0,212,255,0.15)] flex flex-col gap-4 relative overflow-hidden"
           >
             {/* Cyber Grid Background lines */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,212,255,0.05)_0%,transparent_70%)] pointer-events-none" />

@@ -77,7 +77,7 @@ export default function WorldIntelligencePage() {
             <span className="text-green-400/80 text-[10px] font-mono uppercase tracking-widest">Live</span>
           </div>
         </div>
-        <div className="flex items-center gap-5 text-[10px] font-mono tracking-wider">
+        <div className="hidden sm:flex items-center gap-5 text-[10px] font-mono tracking-wider">
           <span className="flex items-center gap-1.5 text-red-400">
             <span className="w-2 h-2 rounded-full bg-red-500" /> {conflictCount} CONFLICTS
           </span>
@@ -111,8 +111,8 @@ export default function WorldIntelligencePage() {
           />
 
           {/* Legend Overlay (bottom-left) */}
-          <div className="absolute bottom-4 left-4 z-10 bg-black/70 backdrop-blur-xl rounded-xl border border-white/10 p-3 space-y-2 pointer-events-none">
-            <div className="text-[9px] font-mono text-white/40 uppercase tracking-[0.2em] mb-2">Event Legend</div>
+          <div className="absolute bottom-4 left-4 right-4 md:right-auto md:w-64 z-10 bg-black/70 backdrop-blur-xl rounded-xl border border-white/10 p-3 space-y-2 pointer-events-none">
+            <div className="text-[9px] font-mono text-white/40 uppercase tracking-[0.2em] mb-1">Event Legend</div>
             <div className="flex items-center gap-2 text-[10px]">
               <span className="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_6px_red]" />
               <span className="text-white/70">Active Conflicts</span>
@@ -130,7 +130,7 @@ export default function WorldIntelligencePage() {
 
         {/* ─── SIDE NEWS PANEL (Only visible when a country is selected) ─── */}
         {selectedCountry && (
-          <div className="w-[360px] shrink-0 flex-none bg-black/40 flex flex-col min-h-0 relative z-20 shadow-[-10px_0_30px_rgba(0,0,0,0.5)] border-l border-white/5 animate-in slide-in-from-right duration-300">
+          <div className="w-full md:w-[360px] shrink-0 flex-none bg-black/95 md:bg-black/40 flex flex-col min-h-0 absolute inset-y-0 right-0 md:relative z-20 shadow-[-10px_0_30px_rgba(0,0,0,0.5)] border-l border-white/5 animate-in slide-in-from-right duration-300">
             <div className="flex items-center justify-between px-5 py-3 border-b border-white/5 bg-black/60">
               <div className="flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-cyan-400" />

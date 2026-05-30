@@ -106,11 +106,11 @@ export default function CodingLabPage() {
         <div className="flex flex-col md:flex-row gap-6 w-full items-start relative">
           {/* Left 55%: Input Area or DSA Editor */}
           {activeVisual.type === "DSA_PROBLEM" ? (
-            <div className="w-full md:w-[55%] h-[calc(100vh-220px)] min-h-[600px] shrink-0">
+            <div className="w-full md:w-[55%] h-auto md:h-[calc(100vh-220px)] min-h-[400px] md:min-h-[600px] shrink-0">
               <DSACodeEditor />
             </div>
           ) : (
-            <div className="w-full md:w-[55%] flex flex-col bg-[#06060c]/40 border border-white/5 rounded-3xl overflow-hidden backdrop-blur-md p-6 shrink-0">
+            <div className="w-full md:w-[55%] flex flex-col bg-[#06060c]/40 border border-white/5 rounded-3xl overflow-hidden backdrop-blur-md p-4 md:p-6 shrink-0">
               <div className="flex items-center justify-between mb-4 shrink-0">
                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
                   <Code className="w-5 h-5 text-cyan-400" /> Coding Lab
@@ -140,9 +140,9 @@ export default function CodingLabPage() {
                   e.target.style.height = 'auto';
                   e.target.style.height = e.target.scrollHeight + 'px';
                 }}
-                style={{ minHeight: '400px' }}
+                style={{ minHeight: '300px' }}
                 placeholder="Paste your code here..."
-                className="w-full bg-[#0d0d14] border border-white/10 rounded-2xl p-4 font-mono text-sm text-white/90 focus:border-cyan-500/50 outline-none resize-none overflow-hidden custom-scrollbar shadow-inner transition-all duration-200"
+                className="w-full bg-[#0d0d14] border border-white/10 rounded-2xl p-3 md:p-4 font-mono text-sm text-white/90 focus:border-cyan-500/50 outline-none resize-none overflow-hidden custom-scrollbar shadow-inner transition-all duration-200"
                 spellCheck={false}
               />
 
@@ -184,7 +184,7 @@ export default function CodingLabPage() {
           )}
 
           {/* Right 45%: Visual Panel */}
-          <div className="w-full md:w-[45%] h-[calc(100vh-220px)] min-h-[600px] sticky top-0">
+          <div className="w-full md:w-[45%] h-auto md:h-[calc(100vh-220px)] min-h-[400px] md:min-h-[600px] sticky top-0">
             <VisualPanel />
           </div>
         </div>
@@ -194,7 +194,7 @@ export default function CodingLabPage() {
         <h3 className="text-[11px] font-bold text-white/80 uppercase tracking-widest flex items-center gap-2 mb-2">
           <LayoutTemplate className="w-3.5 h-3.5 text-cyan-500" /> Today's DSA Practice
         </h3>
-        <div className="flex gap-4 h-full">
+        <div className="flex flex-col sm:flex-row gap-4 h-full">
           {isLoadingDSA ? (
             <div className="flex-1 flex items-center justify-center font-mono text-cyan-400 text-xs animate-pulse">
               Syncing Daily DSA Core...

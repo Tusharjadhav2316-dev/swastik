@@ -216,7 +216,7 @@ export default function TasksPage() {
   return (
     <div className="w-full max-w-5xl mx-auto space-y-6 pb-20 select-none">
       {/* Page Title & AI Assistant */}
-      <div className="flex justify-between items-center pb-2">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-2 gap-4">
         <div>
           <h1 className="text-xl font-mono text-white font-semibold">Growth Coach Dashboard</h1>
           <p className="text-xs font-mono text-white/40">Optimize your focus goals and daily study plans</p>
@@ -237,7 +237,7 @@ export default function TasksPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Left Column: Today's Tasks Checklist */}
-        <div className="lg:col-span-2 bg-white/[0.01] border border-white/5 backdrop-blur-2xl rounded-3xl p-6 relative">
+        <div className="lg:col-span-2 bg-white/[0.01] border border-white/5 backdrop-blur-2xl rounded-3xl p-4 md:p-6 relative">
           <div className="flex justify-between items-center mb-6">
             <div>
               <h2 className="text-sm font-mono tracking-wider uppercase text-white/95 flex items-center gap-2">
@@ -331,7 +331,7 @@ export default function TasksPage() {
         <div className="space-y-6">
           
           {/* Sunday Report Widget */}
-          <div className="bg-white/[0.01] border border-white/5 backdrop-blur-2xl rounded-3xl p-6 relative flex flex-col justify-between">
+          <div className="bg-white/[0.01] border border-white/5 backdrop-blur-2xl rounded-3xl p-4 md:p-6 relative flex flex-col justify-between">
             <div>
               <h2 className="text-sm font-mono tracking-wider uppercase text-white/95 flex items-center gap-2 mb-1.5">
                 <Award className="w-4 h-4 text-cyan-400" />
@@ -377,7 +377,7 @@ export default function TasksPage() {
           </div>
 
           {/* Coach Motivation / Streak Summary */}
-          <div className="bg-gradient-to-br from-cyan-950/10 to-indigo-950/10 border border-white/5 backdrop-blur-2xl rounded-3xl p-6 relative">
+          <div className="bg-gradient-to-br from-cyan-950/10 to-indigo-950/10 border border-white/5 backdrop-blur-2xl rounded-3xl p-4 md:p-6 relative">
             <h3 className="text-xs font-mono tracking-wider uppercase text-cyan-400 mb-4 flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5" />
               Growth Insights
@@ -412,13 +412,13 @@ export default function TasksPage() {
               initial={{ scale: 0.95, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.95, opacity: 0 }}
-              className="w-full max-w-lg bg-[#0b0b14] border border-white/10 rounded-2xl p-6 shadow-2xl"
+              className="w-full max-w-lg mx-4 bg-[#0b0b14] border border-white/10 rounded-2xl p-4 md:p-6 shadow-2xl"
             >
               <div className="flex justify-between items-center mb-6">
                 <span className="text-xs font-mono text-cyan-400 tracking-[0.2em] uppercase">AI Plan Generator</span>
                 <button
                   onClick={() => setShowAiModal(false)}
-                  className="p-1 rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-all"
+                  className="w-11 h-11 flex items-center justify-center rounded-lg hover:bg-white/5 text-white/40 hover:text-white transition-all cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>

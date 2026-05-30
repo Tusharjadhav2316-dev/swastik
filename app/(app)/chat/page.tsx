@@ -172,11 +172,11 @@ export default function ChatPage() {
   };
 
   return (
-    <div className="flex h-full gap-8">
-      {/* Left 60%: Message List */}
-      <div className="w-[60%] flex flex-col h-full bg-[#06060c]/40 border border-white/5 rounded-3xl overflow-hidden backdrop-blur-md">
+    <div className="flex flex-col md:flex-row h-full gap-6 md:gap-8">
+      {/* Left 60% (or 100% on mobile): Message List */}
+      <div className="w-full md:w-[60%] flex flex-col h-[50vh] md:h-full bg-[#06060c]/40 border border-white/5 rounded-3xl overflow-hidden backdrop-blur-md">
         
-        <div ref={scrollRef} className="flex-1 overflow-y-auto p-8 space-y-8 scroll-smooth custom-scrollbar">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 md:p-8 space-y-8 scroll-smooth custom-scrollbar">
           {messages.map((msg) => (
             <div key={msg.id} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
               <div className={`max-w-[85%] rounded-2xl p-5 ${
@@ -208,7 +208,7 @@ export default function ChatPage() {
         </div>
 
         {/* Input Area */}
-        <div className="p-6 border-t border-white/5 bg-white/[0.01]">
+        <div className="p-4 md:p-6 border-t border-white/5 bg-white/[0.01]">
           <div className="relative flex items-center gap-4">
             <textarea
               value={input}
@@ -234,8 +234,8 @@ export default function ChatPage() {
         </div>
       </div>
 
-      {/* Right 40%: Visual Panel */}
-      <div className="w-[40%] h-full">
+      {/* Right 40% (or 100% on mobile): Visual Panel */}
+      <div className="w-full md:w-[40%] h-[50vh] md:h-full">
         <VisualPanel />
       </div>
     </div>
