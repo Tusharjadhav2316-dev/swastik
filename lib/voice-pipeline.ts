@@ -124,7 +124,7 @@ function speakOffline(text: string) {
   window.speechSynthesis.speak(utterance);
 }
 
-export function useVoicePipeline() {
+export function useVoicePipeline(enableGlobalListeners = false) {
   const currentMode = useModeStore(state => state.currentMode);
   const { 
     voiceState, 
@@ -554,6 +554,7 @@ export function useVoicePipeline() {
 
   // Reactive wake-word controller
   useEffect(() => {
+    if (!enableGlobalListeners) return;
     if (voiceState === "idle") {
       if (!globalStopWakeWord) {
         globalStopWakeWord = startWakeWordDetection(() => {
@@ -576,9 +577,10 @@ export function useVoicePipeline() {
         globalStopWakeWord = null;
       }
     }
-  }, [voiceState, setVoiceState, startRecording]);
+  }, [enableGlobalListeners, voiceState, setVoiceState, startRecording]);
 
   useEffect(() => {
+    if (!enableGlobalListeners) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.code === "Space" && !e.repeat && document.activeElement?.tagName !== "INPUT" && document.activeElement?.tagName !== "TEXTAREA") {
         e.preventDefault();
@@ -607,7 +609,7 @@ export function useVoicePipeline() {
         globalTimerInterval = null;
       }
     };
-  }, [startRecording, stopRecording]);
+  }, [enableGlobalListeners, startRecording, stopRecording]);
 
   return { 
     startRecording, 

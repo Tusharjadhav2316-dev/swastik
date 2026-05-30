@@ -29,7 +29,7 @@ if (typeof window !== "undefined") {
 }
 
 export default function VoiceInitializer() {
-  useVoicePipeline();
+  useVoicePipeline(true);
 
   useEffect(() => {
     const handleOffline = () => switchToOfflineTTS();
