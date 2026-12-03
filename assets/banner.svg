@@ -1,0 +1,66 @@
+<svg width="1200" height="280" viewBox="0 0 1200 280" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Swastik — Voice-First AI Student Assistant Banner">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent-grad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1030 90) rotate(140) scale(360 220)">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B1120" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="280" rx="16" fill="url(#bg-grad)"/>
+  <rect width="1200" height="280" rx="16" fill="url(#grid)"/>
+  <rect width="1200" height="280" rx="16" fill="url(#glow)"/>
+  <rect x="1" y="1" width="1198" height="278" rx="15" stroke="#1E293B" stroke-width="2"/>
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accent-grad)"/>
+
+  <!-- Voice Wave Emblem -->
+  <g transform="translate(56, 56)">
+    <rect width="56" height="56" rx="14" fill="url(#accent-grad)"/>
+    <rect x="15" y="23" width="4" height="10" rx="2" fill="#FFFFFF"/>
+    <rect x="22" y="16" width="4" height="24" rx="2" fill="#FFFFFF"/>
+    <rect x="29" y="12" width="4" height="32" rx="2" fill="#FFFFFF"/>
+    <rect x="36" y="19" width="4" height="18" rx="2" fill="#FFFFFF"/>
+  </g>
+
+  <g transform="translate(132, 60)">
+    <rect width="186" height="26" rx="13" fill="#1E1B4B" stroke="#4F46E5" stroke-width="1"/>
+    <text x="16" y="17" fill="#A5B4FC" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">02 · VOICE AI &amp; MCP</text>
+  </g>
+
+  <text x="132" y="122" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.6">Swastik</text>
+  <text x="56" y="176" fill="#CBD5E1" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="19" font-weight="400">Voice-first AI student assistant with a Python FastMCP server, offline fallback, and privacy mode.</text>
+
+  <g transform="translate(56, 210)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="106" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="53" y="19" fill="#E2E8F0" text-anchor="middle">Next.js 16</text>
+
+    <rect x="118" y="0" width="108" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="172" y="19" fill="#E2E8F0" text-anchor="middle">TypeScript</text>
+
+    <rect x="238" y="0" width="96" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="286" y="19" fill="#E2E8F0" text-anchor="middle">FastMCP</text>
+
+    <rect x="346" y="0" width="96" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="394" y="19" fill="#E2E8F0" text-anchor="middle">FastAPI</text>
+
+    <rect x="454" y="0" width="84" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="496" y="19" fill="#E2E8F0" text-anchor="middle">Groq</text>
+
+    <rect x="550" y="0" width="104" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="602" y="19" fill="#E2E8F0" text-anchor="middle">Sarvam AI</text>
+
+    <rect x="666" y="0" width="98" height="30" rx="8" fill="#0F172A" stroke="#334155"/>
+    <text x="715" y="19" fill="#E2E8F0" text-anchor="middle">Firebase</text>
+  </g>
+</svg>
